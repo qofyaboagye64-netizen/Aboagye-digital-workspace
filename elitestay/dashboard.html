@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Elitestay Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body style="cursor:auto">
+
+<div class="notification"></div>
+
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      Elitestay
+      <span>Admin Panel</span>
+    </div>
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">Main</p>
+      <a href="dashboard.html" class="sidebar-link active"><span class="sidebar-icon">📊</span> Dashboard</a>
+      <a href="admin-rooms.html" class="sidebar-link"><span class="sidebar-icon">🛏️</span> Room Manager</a>
+      <a href="admin-reservations.html" class="sidebar-link"><span class="sidebar-icon">📅</span> Reservations</a>
+      <a href="admin-users.html" class="sidebar-link"><span class="sidebar-icon">👥</span> Guests</a>
+      <a href="admin-chat.html" class="sidebar-link"><span class="sidebar-icon">💬</span> Live Chat</a>
+      <a href="admin-analytics.html" class="sidebar-link"><span class="sidebar-icon">📈</span> Analytics</a>
+    </div>
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">System</p>
+      <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🌐</span> View Website</a>
+      <a href="admin.html" class="sidebar-link" data-action="admin-logout"><span class="sidebar-icon">🔒</span> Log Out</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <div class="dash-header">
+      <div class="dash-title">
+        Dashboard
+        <span>Welcome back, Administrator</span>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center">
+        <span style="font-family:var(--font-ui);font-size:0.65rem;letter-spacing:0.1em;color:var(--gray-mid)">Wed, March 2026</span>
+        <div style="width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:var(--black)">A</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🛏️</div>
+        <div class="stat-num">48</div>
+        <div class="stat-lbl">Total Rooms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-num">127</div>
+        <div class="stat-lbl">Total Reservations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-num">342</div>
+        <div class="stat-lbl">Registered Guests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num">₵84k</div>
+        <div class="stat-lbl">Monthly Revenue</div>
+      </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="dash-grid">
+      <!-- Recent Bookings -->
+      <div class="dash-card">
+        <p class="dash-card-title">Recent Reservations</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recent-reservations">
+              <tr>
+                <td>Amara Mensah</td>
+                <td>Presidential</td>
+                <td>Mar 15</td>
+                <td>Mar 20</td>
+                <td><span class="status-badge status-pending" data-status="pending">Pending</span></td>
+                <td><button class="btn-sm btn-sm-gold status-btn" style="padding:0.3rem 0.7rem;font-size:0.55rem">Approve</button></td>
+              </tr>
+              <tr>
+                <td>James Osei</td>
+                <td>Executive Suite</td>
+                <td>Mar 12</td>
+                <td>Mar 14</td>
+                <td><span class="status-badge status-confirmed" data-status="confirmed">Confirmed</span></td>
+                <td><button class="btn-sm btn-sm-gold status-btn" style="padding:0.3rem 0.7rem;font-size:0.55rem">Complete</button></td>
+              </tr>
+              <tr>
+                <td>Sarah K.</td>
+                <td>Grand Deluxe</td>
+                <td>Mar 18</td>
+                <td>Mar 25</td>
+                <td><span class="status-badge status-pending" data-status="pending">Pending</span></td>
+                <td><button class="btn-sm btn-sm-gold status-btn" style="padding:0.3rem 0.7rem;font-size:0.55rem">Approve</button></td>
+              </tr>
+              <tr>
+                <td>Kwame A.</td>
+                <td>Classic Single</td>
+                <td>Mar 10</td>
+                <td>Mar 11</td>
+                <td><span class="status-badge status-completed" data-status="completed">Completed</span></td>
+                <td><span style="color:var(--gray-mid);font-size:0.75rem">—</span></td>
+              </tr>
+              <tr>
+                <td>Linda Boateng</td>
+                <td>Family Suite</td>
+                <td>Mar 22</td>
+                <td>Mar 28</td>
+                <td><span class="status-badge status-confirmed" data-status="confirmed">Confirmed</span></td>
+                <td><button class="btn-sm btn-sm-gold status-btn" style="padding:0.3rem 0.7rem;font-size:0.55rem">Complete</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="text-align:right;margin-top:1rem">
+          <a href="admin-reservations.html" style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.15em;color:var(--gold);text-decoration:none;text-transform:uppercase">View All →</a>
+        </div>
+      </div>
+
+      <!-- Side panel -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <!-- Occupancy chart -->
+        <div class="dash-card">
+          <p class="dash-card-title">Occupancy by Room Type</p>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-item">
+              <div class="chart-bar-label"><span>Presidential</span><span>100%</span></div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-label"><span>Executive</span><span>85%</span></div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-label"><span>Deluxe</span><span>72%</span></div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="72%"></div></div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-label"><span>Double</span><span>60%</span></div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="60%"></div></div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-label"><span>Single</span><span>45%</span></div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="45%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dash-card">
+          <p class="dash-card-title">Quick Actions</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem">
+            <a href="admin-rooms.html" class="btn-primary" style="display:block;text-align:center;padding:0.75rem"><span>+ Add New Room</span></a>
+            <a href="admin-reservations.html" class="btn-secondary" style="display:block;text-align:center;padding:0.75rem">View All Reservations</a>
+            <a href="admin-chat.html" class="btn-secondary" style="display:block;text-align:center;padding:0.75rem">Open Chat Manager</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Summary -->
+    <div class="dash-card" style="margin-top:1.5rem">
+      <p class="dash-card-title">Revenue Overview — March 2026</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem">
+        <div style="text-align:center;padding:1.5rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+          <p style="font-family:var(--font-display);font-size:2rem;color:var(--gold)">₵84,200</p>
+          <p style="font-family:var(--font-ui);font-size:0.55rem;letter-spacing:0.2em;color:var(--gray-mid);text-transform:uppercase;margin-top:0.3rem">Monthly Revenue</p>
+        </div>
+        <div style="text-align:center;padding:1.5rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+          <p style="font-family:var(--font-display);font-size:2rem;color:var(--gold)">₵2,800</p>
+          <p style="font-family:var(--font-ui);font-size:0.55rem;letter-spacing:0.2em;color:var(--gray-mid);text-transform:uppercase;margin-top:0.3rem">Avg / Booking</p>
+        </div>
+        <div style="text-align:center;padding:1.5rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+          <p style="font-family:var(--font-display);font-size:2rem;color:var(--gold)">72%</p>
+          <p style="font-family:var(--font-ui);font-size:0.55rem;letter-spacing:0.2em;color:var(--gray-mid);text-transform:uppercase;margin-top:0.3rem">Occupancy Rate</p>
+        </div>
+        <div style="text-align:center;padding:1.5rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+          <p style="font-family:var(--font-display);font-size:2rem;color:var(--gold)">+18%</p>
+          <p style="font-family:var(--font-ui);font-size:0.55rem;letter-spacing:0.2em;color:var(--gray-mid);text-transform:uppercase;margin-top:0.3rem">vs Last Month</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>

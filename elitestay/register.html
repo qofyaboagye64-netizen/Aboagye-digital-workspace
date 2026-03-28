@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Elitestay Hotel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-follower"></div><div class="notification"></div>
+<div class="auth-page">
+  <div class="auth-visual">
+    <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=900&q=80') center/cover no-repeat;opacity:0.2"></div>
+    <div style="position:relative;z-index:2;text-align:center;padding:3rem">
+      <a href="index.html" style="text-decoration:none">
+        <p style="font-family:var(--font-display);font-size:3rem;color:var(--gold)">Elitestay</p>
+        <p style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.4em;color:var(--gray-light);text-transform:uppercase">Luxury Hotel & Suites</p>
+      </a>
+      <div class="gold-divider" style="margin:2rem auto"><div class="gold-divider-diamond"></div></div>
+      <p style="font-family:var(--font-display);font-size:1.8rem;color:var(--white);font-style:italic">"Join the circle<br>of distinguished<br>guests."</p>
+    </div>
+  </div>
+  <div class="auth-form-wrap">
+    <div class="auth-form" style="max-width:450px">
+      <p class="section-eyebrow" style="text-align:left">Guest Portal</p>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-sub">Join Elitestay and enjoy exclusive member benefits.</p>
+      <form id="register-form">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" name="first_name" placeholder="John" required /></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" name="last_name" placeholder="Doe" required /></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" name="email" placeholder="your@email.com" required /></div>
+        <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" name="phone" placeholder="+233 000 000 000" /></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" name="password" placeholder="Min. 8 characters" required /></div>
+        <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" type="password" name="confirm" placeholder="Repeat password" required /></div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:flex;gap:0.5rem;align-items:flex-start;font-family:var(--font-ui);font-size:0.62rem;color:var(--gray-light);cursor:pointer;line-height:1.6">
+            <input type="checkbox" style="accent-color:var(--gold);margin-top:2px" required>
+            I agree to the <a href="#" style="color:var(--gold);text-decoration:none">&nbsp;Terms of Service</a>&nbsp;and&nbsp;<a href="#" style="color:var(--gold);text-decoration:none">Privacy Policy</a>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:1rem"><span>Create My Account</span></button>
+      </form>
+      <p class="auth-link">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>

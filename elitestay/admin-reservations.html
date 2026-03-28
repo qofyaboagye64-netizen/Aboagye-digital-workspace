@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservations — Elitestay Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body style="cursor:auto">
+<div class="notification"></div>
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Elitestay<span>Admin Panel</span></div>
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">Main</p>
+      <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span> Dashboard</a>
+      <a href="admin-rooms.html" class="sidebar-link"><span class="sidebar-icon">🛏️</span> Room Manager</a>
+      <a href="admin-reservations.html" class="sidebar-link active"><span class="sidebar-icon">📅</span> Reservations</a>
+      <a href="admin-users.html" class="sidebar-link"><span class="sidebar-icon">👥</span> Guests</a>
+      <a href="admin-chat.html" class="sidebar-link"><span class="sidebar-icon">💬</span> Live Chat</a>
+      <a href="admin-analytics.html" class="sidebar-link"><span class="sidebar-icon">📈</span> Analytics</a>
+    </div>
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">System</p>
+      <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🌐</span> View Website</a>
+      <a href="admin.html" class="sidebar-link" data-action="admin-logout"><span class="sidebar-icon">🔒</span> Log Out</a>
+    </div>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-header">
+      <div class="dash-title">Reservations<span>Manage all guest bookings</span></div>
+      <div style="display:flex;gap:1rem">
+        <select class="filter-select" style="padding:0.5rem 1rem">
+          <option>All Status</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-num">12</div><div class="stat-lbl">Pending</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-num">48</div><div class="stat-lbl">Confirmed</div></div>
+      <div class="stat-card"><div class="stat-icon">🏁</div><div class="stat-num">61</div><div class="stat-lbl">Completed</div></div>
+      <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-num">6</div><div class="stat-lbl">Cancelled</div></div>
+    </div>
+    <div class="dash-card">
+      <p class="dash-card-title">All Reservations</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Guest</th><th>Email</th><th>Phone</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Guests</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="reservations-body">
+            <tr>
+              <td>#001</td><td style="color:var(--white)">Amara Mensah</td><td>amara@email.com</td><td>0244...123</td>
+              <td>Presidential</td><td>Mar 15</td><td>Mar 20</td><td>2</td><td>Mar 10</td>
+              <td><span class="status-badge status-pending" data-status="pending">Pending</span></td>
+              <td><div style="display:flex;gap:0.3rem">
+                <button class="btn-sm btn-sm-gold status-btn" style="padding:0.25rem 0.6rem;font-size:0.55rem">✓</button>
+                <button class="btn-sm" style="background:rgba(244,67,54,0.15);color:#F44336;border:none;padding:0.25rem 0.6rem;font-size:0.55rem" onclick="cancelRes(this)">✕</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>#002</td><td style="color:var(--white)">James Osei</td><td>james@email.com</td><td>0554...789</td>
+              <td>Executive Suite</td><td>Mar 12</td><td>Mar 14</td><td>1</td><td>Mar 8</td>
+              <td><span class="status-badge status-confirmed" data-status="confirmed">Confirmed</span></td>
+              <td><div style="display:flex;gap:0.3rem">
+                <button class="btn-sm btn-sm-gold status-btn" style="padding:0.25rem 0.6rem;font-size:0.55rem">✓</button>
+                <button class="btn-sm" style="background:rgba(244,67,54,0.15);color:#F44336;border:none;padding:0.25rem 0.6rem;font-size:0.55rem" onclick="cancelRes(this)">✕</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>#003</td><td style="color:var(--white)">Sarah Kofi</td><td>sarah@email.com</td><td>0201...456</td>
+              <td>Grand Deluxe</td><td>Mar 18</td><td>Mar 25</td><td>2</td><td>Mar 9</td>
+              <td><span class="status-badge status-pending" data-status="pending">Pending</span></td>
+              <td><div style="display:flex;gap:0.3rem">
+                <button class="btn-sm btn-sm-gold status-btn" style="padding:0.25rem 0.6rem;font-size:0.55rem">✓</button>
+                <button class="btn-sm" style="background:rgba(244,67,54,0.15);color:#F44336;border:none;padding:0.25rem 0.6rem;font-size:0.55rem" onclick="cancelRes(this)">✕</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>#004</td><td style="color:var(--white)">Kwame Asante</td><td>kwame@email.com</td><td>0302...321</td>
+              <td>Classic Single</td><td>Mar 10</td><td>Mar 11</td><td>1</td><td>Mar 7</td>
+              <td><span class="status-badge status-completed" data-status="completed">Completed</span></td>
+              <td><span style="color:var(--gray-mid);font-size:0.75rem">Closed</span></td>
+            </tr>
+            <tr>
+              <td>#005</td><td style="color:var(--white)">Linda Boateng</td><td>linda@email.com</td><td>0277...654</td>
+              <td>Family Suite</td><td>Mar 22</td><td>Mar 28</td><td>4</td><td>Mar 11</td>
+              <td><span class="status-badge status-confirmed" data-status="confirmed">Confirmed</span></td>
+              <td><div style="display:flex;gap:0.3rem">
+                <button class="btn-sm btn-sm-gold status-btn" style="padding:0.25rem 0.6rem;font-size:0.55rem">✓</button>
+                <button class="btn-sm" style="background:rgba(244,67,54,0.15);color:#F44336;border:none;padding:0.25rem 0.6rem;font-size:0.55rem" onclick="cancelRes(this)">✕</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+function cancelRes(btn) {
+  const badge = btn.closest('tr').querySelector('.status-badge');
+  badge.className = 'status-badge status-cancelled'; badge.textContent = 'Cancelled'; badge.dataset.status = 'cancelled';
+  showNotification('Reservation Cancelled', 'The guest has been notified.');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elitestay Hotel — Where Luxury Meets Perfection</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- NOTIFICATION -->
+<div class="notification"><div class="notification-title"></div><div class="notification-msg"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.png" alt="Elitestay" onerror="this.style.display='none'">
+    <div>
+      <span class="nav-logo-text">Elitestay</span>
+      <span class="nav-logo-sub">Luxury Hotel & Suites</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="reserve.html">Reservations</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="nav-btn"><span>Login</span></a></li>
+    <li><a href="admin.html" style="color:var(--gold-dark)">Admin</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="compare.html">Compare</a>
+  <a href="reserve.html">Reservations</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login</a>
+  <a href="admin.html">Admin</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Welcome to Elitestay Hotel ✦</p>
+    <h1 class="hero-title">Where Luxury<br>Meets <em>Perfection</em></h1>
+    <p class="hero-subtitle">An unparalleled experience of elegance, comfort, and world-class hospitality</p>
+    <div class="hero-actions">
+      <a href="rooms.html" class="btn-primary"><span>Explore Rooms</span></a>
+      <a href="reserve.html" class="btn-secondary">Make a Reservation</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT STATS STRIP -->
+<div class="about-strip">
+  <div class="about-stat">
+    <span class="about-stat-num" data-count="48" data-suffix="">48</span>
+    <span class="about-stat-label">Luxury Rooms</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="about-stat">
+    <span class="about-stat-num" data-count="12" data-suffix="">2</span>
+    <span class="about-stat-label">Years of Excellence</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="about-stat">
+    <span class="about-stat-num" data-count="98" data-suffix="%">98%</span>
+    <span class="about-stat-label">Guest Satisfaction</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="about-stat">
+    <span class="about-stat-num" data-count="5" data-suffix="★">5★</span>
+    <span class="about-stat-label">Rated Hotel</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+  <p class="section-eyebrow">Our Services</p>
+  <h2 class="section-title">Crafted for <em>Discerning</em> Guests</h2>
+  <p class="section-subtitle">Every detail considered. Every moment curated. Every stay unforgettable.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">🍽️</span>
+      <h3 class="service-title">Fine Dining</h3>
+      <p class="service-desc">Savour exquisite cuisine crafted by world-class chefs, using the finest seasonal ingredients with flavours that tell a story.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">💆</span>
+      <h3 class="service-title">Luxury Spa</h3>
+      <p class="service-desc">Rejuvenate your body and mind with bespoke spa treatments, private suites, and holistic wellness therapies.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🏊</span>
+      <h3 class="service-title">Infinity Pool</h3>
+      <p class="service-desc">Immerse yourself in our stunning infinity pool, overlooking breathtaking vistas — available exclusively to hotel guests.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🎰</span>
+      <h3 class="service-title">Business Centre</h3>
+      <p class="service-desc">State-of-the-art conference facilities and private meeting rooms for the modern business traveller.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🚗</span>
+      <h3 class="service-title">Chauffeur Service</h3>
+      <p class="service-desc">Arrive and depart in style with our dedicated fleet of luxury vehicles and professional chauffeurs.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🍳</span>
+      <h3 class="service-title">Breakfast Included</h3>
+      <p class="service-desc">Begin each morning with an opulent buffet breakfast, featuring local delicacies and international favourites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED ROOMS -->
+<section class="rooms-section">
+  <p class="section-eyebrow">Our Accommodations</p>
+  <h2 class="section-title">Featured <em>Rooms & Suites</em></h2>
+  <p class="section-subtitle">Each room is a sanctuary — thoughtfully designed with the finest furnishings and modern luxuries.</p>
+  <div class="rooms-grid">
+    <div class="room-card fade-up" data-type="deluxe" data-beds="king">
+      <div class="room-img-wrap">
+        <img class="room-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Deluxe Room">
+        <span class="room-badge">Available</span>
+      </div>
+      <div class="room-body">
+        <p class="room-type">Deluxe Room</p>
+        <h3 class="room-name">Grand Deluxe Suite</h3>
+        <p class="room-desc">Elegantly appointed with premium furnishings, a king bed, and panoramic city views.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">WiFi</span>
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">AC</span>
+          <span class="amenity-tag">Balcony</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <span class="room-price-num">₵4,800</span>
+            <span class="room-price-label">per night</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+            <a href="rooms.html#deluxe" class="btn-sm btn-sm-outline">Details</a>
+            <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card fade-up" data-type="executive" data-beds="king">
+      <div class="room-img-wrap">
+        <img class="room-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Executive Suite">
+        <span class="room-badge">Available</span>
+      </div>
+      <div class="room-body">
+        <p class="room-type">Executive Suite</p>
+        <h3 class="room-name">Executive Premier</h3>
+        <p class="room-desc">Spacious suite with a private lounge, walk-in wardrobe, and butler service on request.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">WiFi</span>
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">Lounge</span>
+          <span class="amenity-tag">Breakfast</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <span class="room-price-num">₵6,700</span>
+            <span class="room-price-label">per night</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+            <a href="rooms.html#executive" class="btn-sm btn-sm-outline">Details</a>
+            <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card fade-up" data-type="presidential" data-beds="king">
+      <div class="room-img-wrap">
+        <img class="room-img" src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="Presidential Suite">
+        <span class="room-badge" style="background:#1a1200;color:var(--gold);border:1px solid var(--gold);">Flagship</span>
+      </div>
+      <div class="room-body">
+        <p class="room-type">Presidential Suite</p>
+        <h3 class="room-name">The Presidential</h3>
+        <p class="room-desc">The pinnacle of luxury — a full-floor suite with private terrace, dining room, and dedicated concierge.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">Full Floor</span>
+          <span class="amenity-tag">Terrace</span>
+          <span class="amenity-tag">Butler</span>
+          <span class="amenity-tag">Ocean View</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <span class="room-price-num">₵8,000</span>
+            <span class="room-price-label">per night</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+            <a href="rooms.html#presidential" class="btn-sm btn-sm-outline">Details</a>
+            <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem">
+    <a href="rooms.html" class="btn-secondary">View All Rooms</a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<div class="why-us">
+  <div class="why-visual">
+    <div class="why-visual-bg"></div>
+    <canvas id="why-canvas" class="why-canvas-wrap" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+    <div style="position:relative;z-index:2;padding:4rem;text-align:center">
+      <p style="font-family:var(--font-display);font-size:1rem;color:var(--gold);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:1rem">Our Promise</p>
+      <p style="font-family:var(--font-display);font-size:3rem;color:var(--white);line-height:1.2;font-style:italic">"An Experience<br>Beyond Compare"</p>
+      <div class="gold-divider" style="margin-top:2rem"><div class="gold-divider-diamond"></div></div>
+    </div>
+  </div>
+  <div class="why-content">
+    <p class="section-eyebrow" style="text-align:left">Why Elitestay</p>
+    <h2 class="section-title" style="text-align:left">The Standard of <em>Excellence</em></h2>
+    <ul class="why-list">
+      <li class="why-item">
+        <div class="why-item-icon">🏆</div>
+        <div>
+          <p class="why-item-title">Award-Winning Hospitality</p>
+          <p class="why-item-desc">Recognised globally for exceptional service standards and unparalleled guest experiences year after year.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-item-icon">🔒</div>
+        <div>
+          <p class="why-item-title">Privacy & Security</p>
+          <p class="why-item-desc">Your privacy is paramount. Discreet service and state-of-the-art security for complete peace of mind.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-item-icon">📍</div>
+        <div>
+          <p class="why-item-title">Prime Location</p>
+          <p class="why-item-desc">Situated at the heart of the city with easy access to cultural landmarks, business districts, and airports.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-item-icon">⭐</div>
+        <div>
+          <p class="why-item-title">Personalised Service</p>
+          <p class="why-item-desc">Every preference is noted, every detail is attended to. Your stay is uniquely curated for you.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <p class="section-eyebrow">Guest Reviews</p>
+  <h2 class="section-title">Words from Our <em>Guests</em></h2>
+  <p class="section-subtitle">The truest measure of excellence is the experiences of those we serve.</p>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Elitestay redefined what luxury means to me. Every single detail was perfect — from the room to the food to the staff. Absolutely breathtaking.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <p class="review-name">Amara Mensah</p>
+          <p class="review-stay">Presidential Suite · 5 nights</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">The service here is unmatched. The concierge remembered every preference from my previous stay. That personal touch sets Elitestay apart from everything else.</p>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div>
+          <p class="review-name">James Osei</p>
+          <p class="review-stay">Executive Suite · 3 nights</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">We chose Elitestay for our honeymoon and it was pure magic. The room was stunning, the spa was world-class, and we felt like royalty throughout our stay.</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <p class="review-name">Sarah & David K.</p>
+          <p class="review-stay">Deluxe Suite · 7 nights</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <p class="section-eyebrow">Get In Touch</p>
+  <h2 class="section-title">We're Here to <em>Serve You</em></h2>
+  <div class="contact-methods">
+    <a href="https://wa.me/0208833466" class="contact-method" target="_blank">
+      <div class="contact-icon">📱</div>
+      <span class="contact-label">WhatsApp</span>
+    </a>
+    <a href="mailto:info@elitestayhotel.com" class="contact-method">
+      <div class="contact-icon">✉️</div>
+      <span class="contact-label">Email</span>
+    </a>
+    <a href="tel:0242720995" class="contact-method">
+      <div class="contact-icon">📞</div>
+      <span class="contact-label">Call Us</span>
+    </a>
+    <a href="contact.html" class="contact-method">
+      <div class="contact-icon">💬</div>
+      <span class="contact-label">Contact Form</span>
+    </a>
+  </div>
+  <a href="reserve.html" class="btn-primary"><span>Reserve Your Stay</span></a>
+</div>
+
+<!-- SOCIAL STRIP -->
+<div class="social-strip">
+  <a href="#" class="social-link" title="WhatsApp" target="_blank">📱</a>
+  <a href="#" class="social-link" title="Facebook" target="_blank">📘</a>
+  <a href="#" class="social-link" title="Instagram" target="_blank">📸</a>
+  <a href="#" class="social-link" title="TikTok" target="_blank">🎵</a>
+  <a href="mailto:info@elitestayhotel.com" class="social-link" title="Email">✉️</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Elitestay</div>
+      <p class="footer-tagline">Where luxury is not just a standard — it is our way of life. Every stay is a journey into excellence.</p>
+      <div class="gold-divider" style="max-width:120px;margin:0"><div class="gold-divider-diamond"></div></div>
+    </div>
+    <div>
+      <p class="footer-heading">Navigation</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms.html">Rooms & Suites</a></li>
+        <li><a href="compare.html">Compare Rooms</a></li>
+        <li><a href="reserve.html">Reservations</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Rooms</p>
+      <ul class="footer-links">
+        <li><a href="rooms.html">Single Rooms</a></li>
+        <li><a href="rooms.html">Double Rooms</a></li>
+        <li><a href="rooms.html">Deluxe Rooms</a></li>
+        <li><a href="rooms.html">Executive Suites</a></li>
+        <li><a href="rooms.html">Presidential Suite</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <ul class="footer-links">
+        <li><a href="tel:+0536361453">+0536 361 453</a></li>
+        <li><a href="mailto:info@elitestayhotel.com">info@elitestayhotel.com</a></li>
+        <li><a href="https://wa.me/0208833466">WhatsApp</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Elitestay Hotel & Suites. All rights reserved.</span>
+    <span class="footer-copy">Crafted with excellence</span>
+  </div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-panel">
+    <div class="chat-header">
+      <span class="chat-header-title">Elitestay Concierge</span>
+      <button class="chat-close">✕</button>
+    </div>
+    <div class="chat-messages">
+      <div class="chat-msg chat-msg-in">Welcome to Elitestay Hotel. How may we assist you today?</div>
+    </div>
+    <div class="chat-input-wrap">
+      <input class="chat-input" type="text" placeholder="Type your message…" />
+      <button class="chat-send">➤</button>
+    </div>
+  </div>
+  <div class="chat-bubble">
+    💬
+    <span class="chat-badge">1</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>

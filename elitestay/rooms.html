@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms & Suites — Elitestay Hotel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="notification"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.png" alt="Elitestay" onerror="this.style.display='none'">
+    <div><span class="nav-logo-text">Elitestay</span><span class="nav-logo-sub">Luxury Hotel & Suites</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="reserve.html">Reservations</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="nav-btn"><span>Login</span></a></li>
+    <li><a href="admin.html" style="color:var(--gold-dark)">Admin</a></li>
+  </ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-close">✕</button>
+  <a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="compare.html">Compare</a>
+  <a href="reserve.html">Reservations</a><a href="contact.html">Contact</a><a href="login.html">Login</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="padding-top:80px">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="section-eyebrow">Our Collection</p>
+    <h1 class="section-title" style="font-size:clamp(2rem,5vw,4rem)">Rooms & <em>Suites</em></h1>
+    <p style="font-family:var(--font-ui);font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gray-mid);margin-top:1rem">
+      <a href="index.html" style="color:var(--gray-mid);text-decoration:none">Home</a> / Rooms
+    </p>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <select class="filter-select" id="filter-type">
+    <option value="all">All Types</option>
+    <option value="single">Single Room</option>
+    <option value="double">Double / Family Room</option>
+    <option value="deluxe">Deluxe Room</option>
+    <option value="executive">Executive Suite</option>
+    <option value="presidential">Presidential Suite</option>
+  </select>
+  <select class="filter-select" id="filter-beds">
+    <option value="all">All Bed Types</option>
+    <option value="single">Single Bed</option>
+    <option value="double">Double Bed</option>
+    <option value="king">King Bed</option>
+    <option value="twin">Twin Beds</option>
+  </select>
+  <select class="filter-select" id="filter-capacity">
+    <option value="all">Any Capacity</option>
+    <option value="1">1+ Guest</option>
+    <option value="2">2+ Guests</option>
+    <option value="4">4+ Guests</option>
+  </select>
+  <select class="filter-select" id="filter-price">
+    <option value="all">Any Price</option>
+    <option value="budget">Under ₵3,000</option>
+    <option value="mid">₵3,000 – ₵9,000</option>
+    <option value="luxury">Above ₵9,000</option>
+  </select>
+  <button class="filter-btn" onclick="filterRooms()">Apply Filter</button>
+  <button class="filter-btn" style="background:transparent;color:var(--gold);border:1px solid rgba(201,168,76,0.4)" onclick="clearFilter()">Clear All</button>
+</div>
+
+<!-- COMPARE FLOAT -->
+<div id="compare-float" style="display:none;position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:800">
+  <a href="compare.html" class="btn-primary" id="compare-float-btn"><span>Compare Selected Rooms</span></a>
+</div>
+
+<!-- ROOMS GRID -->
+<section style="padding:5rem 4rem;background:var(--black-rich)">
+  <div class="rooms-grid" id="rooms-container">
+
+    <!-- Room 1 -->
+    <div class="room-card-wrap" data-type="single" data-beds="single" data-price="budget" data-cap="1">
+      <div class="room-card fade-up" id="single" data-type="single" data-beds="single">
+        <div class="room-img-wrap">
+          <img class="room-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Single Room">
+          <span class="room-badge">Available</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type">Single Room</p>
+          <h3 class="room-name">Classic Single</h3>
+          <p class="room-desc">Thoughtfully designed for solo travellers seeking comfort without compromise. Cosy, quiet, and refined.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">WiFi</span><span class="amenity-tag">Single Bed</span><span class="amenity-tag">AC</span><span class="amenity-tag">TV</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+            <input type="checkbox" class="compare-check" data-room="Classic Single" style="accent-color:var(--gold)">
+            <span style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.1em;color:var(--gray-light)">ADD TO COMPARE</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="room-price-num">₵1,800</span><span class="room-price-label">per night</span></div>
+            <div class="room-actions">
+              <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+              <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 2 -->
+    <div class="room-card-wrap" data-type="double" data-beds="double" data-price="budget" data-cap="2">
+      <div class="room-card fade-up" id="double" data-type="double" data-beds="double">
+        <div class="room-img-wrap">
+          <img class="room-img" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80" alt="Double Room">
+          <span class="room-badge">Available</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type">Double Room</p>
+          <h3 class="room-name">Superior Double</h3>
+          <p class="room-desc">Ideal for couples or friends. Spacious interiors with a plush double bed and premium bedding.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">WiFi</span><span class="amenity-tag">Double Bed</span><span class="amenity-tag">AC</span><span class="amenity-tag">Minibar</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+            <input type="checkbox" class="compare-check" data-room="Superior Double" style="accent-color:var(--gold)">
+            <span style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.1em;color:var(--gray-light)">ADD TO COMPARE</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="room-price-num">₵3,000</span><span class="room-price-label">per night</span></div>
+            <div class="room-actions">
+              <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+              <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 3 -->
+    <div class="room-card-wrap" data-type="deluxe" data-beds="king" data-price="mid" data-cap="2">
+      <div class="room-card fade-up" id="deluxe" data-type="deluxe" data-beds="king">
+        <div class="room-img-wrap">
+          <img class="room-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Deluxe Room">
+          <span class="room-badge">Available</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type">Deluxe Room</p>
+          <h3 class="room-name">Grand Deluxe Suite</h3>
+          <p class="room-desc">Elegantly appointed with premium furnishings, a king bed, and panoramic city views from every angle.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">WiFi</span><span class="amenity-tag">King Bed</span><span class="amenity-tag">AC</span><span class="amenity-tag">Balcony</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+            <input type="checkbox" class="compare-check" data-room="Grand Deluxe Suite" style="accent-color:var(--gold)">
+            <span style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.1em;color:var(--gray-light)">ADD TO COMPARE</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="room-price-num">₵4,800</span><span class="room-price-label">per night</span></div>
+            <div class="room-actions">
+              <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+              <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 4 -->
+    <div class="room-card-wrap" data-type="double" data-beds="twin" data-price="mid" data-cap="4">
+      <div class="room-card fade-up" data-type="double" data-beds="twin">
+        <div class="room-img-wrap">
+          <img class="room-img" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Family Room">
+          <span class="room-badge">Available</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type">Family Room</p>
+          <h3 class="room-name">Family Comfort Suite</h3>
+          <p class="room-desc">Perfect for families with twin beds, ample living space, children amenities, and flexible layout options.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">WiFi</span><span class="amenity-tag">Twin Beds</span><span class="amenity-tag">Kids Area</span><span class="amenity-tag">Breakfast</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+            <input type="checkbox" class="compare-check" data-room="Family Comfort Suite" style="accent-color:var(--gold)">
+            <span style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.1em;color:var(--gray-light)">ADD TO COMPARE</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="room-price-num">₵5,700</span><span class="room-price-label">per night</span></div>
+            <div class="room-actions">
+              <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+              <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 5 -->
+    <div class="room-card-wrap" data-type="executive" data-beds="king" data-price="mid" data-cap="2">
+      <div class="room-card fade-up" id="executive" data-type="executive" data-beds="king">
+        <div class="room-img-wrap">
+          <img class="room-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Executive Suite">
+          <span class="room-badge">Available</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type">Executive Suite</p>
+          <h3 class="room-name">Executive Premier</h3>
+          <p class="room-desc">Spacious suite with a private lounge, walk-in wardrobe, and butler service on request. Business-ready.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">WiFi</span><span class="amenity-tag">King Bed</span><span class="amenity-tag">Lounge</span><span class="amenity-tag">Breakfast</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+            <input type="checkbox" class="compare-check" data-room="Executive Premier" style="accent-color:var(--gold)">
+            <span style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.1em;color:var(--gray-light)">ADD TO COMPARE</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="room-price-num">₵8,700</span><span class="room-price-label">per night</span></div>
+            <div class="room-actions">
+              <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+              <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 6 -->
+    <div class="room-card-wrap" data-type="presidential" data-beds="king" data-price="luxury" data-cap="4">
+      <div class="room-card fade-up" id="presidential" data-type="presidential" data-beds="king">
+        <div class="room-img-wrap">
+          <img class="room-img" src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="Presidential Suite">
+          <span class="room-badge" style="background:#1a1200;color:var(--gold);border:1px solid var(--gold)">Flagship</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type">Presidential Suite</p>
+          <h3 class="room-name">The Presidential</h3>
+          <p class="room-desc">The pinnacle of luxury — a full-floor suite with private terrace, dining room, and a dedicated personal concierge.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Full Floor</span><span class="amenity-tag">Terrace</span><span class="amenity-tag">Butler</span><span class="amenity-tag">Ocean View</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1)">
+            <input type="checkbox" class="compare-check" data-room="The Presidential" style="accent-color:var(--gold)">
+            <span style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.1em;color:var(--gray-light)">ADD TO COMPARE</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="room-price-num">₵18,000</span><span class="room-price-label">per night</span></div>
+            <div class="room-actions">
+              <button class="btn-sm btn-sm-outline fav-btn">♡</button>
+              <a href="reserve.html" class="btn-sm btn-sm-gold">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /rooms-grid -->
+</section>
+
+<!-- CHAT -->
+<div class="chat-widget">
+  <div class="chat-panel">
+    <div class="chat-header"><span class="chat-header-title">Elitestay Concierge</span><button class="chat-close">✕</button></div>
+    <div class="chat-messages"><div class="chat-msg chat-msg-in">Hello! Need help choosing a room? We are happy to assist.</div></div>
+    <div class="chat-input-wrap"><input class="chat-input" type="text" placeholder="Ask about our rooms…" /><button class="chat-send">➤</button></div>
+  </div>
+  <div class="chat-bubble">💬</div>
+</div>
+
+<footer style="background:#050505;padding:2rem 4rem;border-top:1px solid rgba(201,168,76,0.15);text-align:center">
+  <p class="footer-copy">© 2025 Elitestay Hotel & Suites. All rights reserved.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ── Room Filter (works purely from HTML data attributes, no API needed) ──
+function filterRooms() {
+  const type  = document.querySelector('#filter-type').value;
+  const beds  = document.querySelector('#filter-beds').value;
+  const price = document.querySelector('#filter-price').value;
+  const cap   = document.querySelector('#filter-capacity').value;
+
+  let shown = 0;
+  document.querySelectorAll('.room-card-wrap').forEach(card => {
+    const cardType  = (card.dataset.type  || '').toLowerCase().trim();
+    const cardBeds  = (card.dataset.beds  || '').toLowerCase().trim();
+    const cardPrice = (card.dataset.price || '').toLowerCase().trim();
+    const cardCap   = parseInt(card.dataset.cap || '0', 10);
+
+    // Type filter — map dropdown value to card data-type
+    const typeMap = {
+      'single':       'single',
+      'double':       'double',
+      'deluxe':       'deluxe',
+      'executive':    'executive',
+      'presidential': 'presidential',
+    };
+    const typeMatch = type === 'all' || cardType === (typeMap[type] || type);
+
+    // Bed filter
+    const bedMatch = beds === 'all' || cardBeds === beds;
+
+    // Price filter
+    const priceMatch = price === 'all' || cardPrice === price;
+
+    // Capacity filter — show rooms that can hold AT LEAST the chosen number
+    const capNum   = cap === 'all' ? 0 : parseInt(cap, 10);
+    const capMatch = cap === 'all' || cardCap >= capNum;
+
+    const show = typeMatch && bedMatch && priceMatch && capMatch;
+    card.style.display = show ? '' : 'none';
+    if (show) shown++;
+  });
+
+  // Show result count
+  const notice = shown === 0
+    ? 'No rooms match your filters'
+    : `Showing ${shown} room${shown !== 1 ? 's' : ''}`;
+  window.showNotification && showNotification('Filter Applied', notice);
+}
+
+function clearFilter() {
+  document.querySelectorAll('.filter-select').forEach(s => s.selectedIndex = 0);
+  document.querySelectorAll('.room-card-wrap').forEach(c => c.style.display = '');
+  window.showNotification && showNotification('Cleared', 'Showing all rooms');
+}
+
+// ── Compare checkboxes ──
+document.querySelectorAll('.compare-check').forEach(cb => {
+  cb.addEventListener('change', () => {
+    const checked = document.querySelectorAll('.compare-check:checked');
+    const f = document.getElementById('compare-float');
+    if (f) f.style.display = checked.length >= 2 ? 'block' : 'none';
+  });
+});
+
+// ── Also trigger filter on Enter key in case user expects it ──
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.activeElement?.classList.contains('filter-select')) {
+    filterRooms();
+  }
+});
+</script>
+</body>
+</html>
